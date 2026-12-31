@@ -2,4 +2,4 @@
 
 网址：https://freeferry.github.io
 
-应用和源代码在 [freeferry/freeferry](https://github.com/freeferry/freeferry)。
+应用和源代码在 [freeferry/freeferry-proxy](https://github.com/freeferry/freeferry-proxy)。
