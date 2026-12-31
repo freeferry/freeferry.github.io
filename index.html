@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FreeFerry · 让更多的人连接到世界</title>
+<meta name="description" content="FreeFerry 是开源、自由、用爱发电的代理客户端。填一个订阅链接，按一下就连上。支持安卓、电视、Mac 和 Windows。">
+<meta name="theme-color" content="#04130f">
+<meta property="og:title" content="FreeFerry">
+<meta property="og:description" content="开源、自由、用爱发电的代理客户端。让更多的人连接到世界。">
+<meta property="og:image" content="https://freeferry.github.io/img/desktop.webp">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+:root{--ink:#eefaf5;--soft:#a3c4b8;--line:rgba(190,240,220,.16);--mint:#8df5cb;--sand:#ffe3a6;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#04130f;color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:8px}
+.in{width:min(1120px,100% - 48px);margin:0 auto}
+h1,h2{font-weight:650;letter-spacing:-.01em;line-height:1.18}
+h1 span,h2 span,.say span,.for span{display:inline-block}
+.n{white-space:nowrap}
+p,h3{text-wrap:pretty}
+.say,.for{text-wrap:balance}
+h1{font-size:clamp(42px,7.4vw,88px)}
+h2{font-size:clamp(30px,4.2vw,48px)}
+p{color:var(--soft)}
+.link{color:var(--mint)}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+
+nav{position:absolute;inset:0 0 auto;z-index:5}
+nav .in{display:flex;align-items:center;gap:30px;height:76px}
+nav b{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:650;margin-right:auto}
+nav b img{width:32px;height:32px;border-radius:9px}
+nav a.t{color:var(--soft);font-size:15px;padding:10px 0}
+nav a.t:hover{color:var(--ink)}
+
+.sky{position:relative;text-align:center;padding:156px 0 0;background:radial-gradient(90% 75% at 50% 100%,#13614e 0,#0a3a30 38%,transparent 78%),#04130f}
+.sky .say{max-width:620px;margin:26px auto 0;font-size:clamp(17px,1.7vw,20px)}
+.go{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:27px;font-size:17px;font-weight:600;transition:transform .2s,background .2s}
+.btn.on{background:linear-gradient(#fff,#d9efe6);color:#06352b}
+.btn.off{border:1px solid var(--line);background:rgba(190,240,220,.07)}
+.btn:hover{transform:translateY(-2px)}
+.btn.off:hover{background:rgba(190,240,220,.14)}
+.for{margin-top:20px;font-size:14px}
+
+.water{position:relative;height:clamp(250px,30vw,390px);margin-top:12px;overflow:hidden}
+.water{--h:clamp(90px,11vw,150px)}
+.wave{position:absolute;left:0;width:200%;height:calc(var(--h)*3);animation:flow linear infinite;will-change:transform}
+.w1{bottom:calc(70px - var(--h)*2);animation-duration:38s}
+.w2{bottom:calc(34px - var(--h)*2);animation-duration:27s;animation-direction:reverse;opacity:.8}
+.w3{bottom:calc(var(--h)*-2);animation-duration:19s}
+.boat{position:absolute;left:50%;bottom:clamp(68px,8.4vw,112px);width:clamp(178px,20vw,268px);margin-left:calc(clamp(178px,20vw,268px)/-2);transform-origin:50% 90%;animation:bob 6.5s ease-in-out infinite}
+@keyframes flow{to{transform:translate3d(-50%,0,0)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2.4deg)}50%{transform:translateY(9px) rotate(2.6deg)}}
+
+.sea{background:linear-gradient(#0f5746 0,#0a3f34 420px,#062821 1100px,#04130f 2100px)}
+.show{position:relative;padding:34px 0 130px}
+.shot{border-radius:20px;box-shadow:0 0 0 1px rgba(200,255,232,.13),0 40px 90px -20px rgba(0,16,12,.75)}
+.show .desk{width:88%}
+.show .hand{position:absolute;right:0;bottom:78px;width:22.5%;border-radius:30px}
+
+section.b{padding:0 0 140px}
+.head{max-width:640px}
+.head p{margin-top:16px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:56px;padding:0;list-style:none}
+.steps img{border-radius:32px;width:100%}
+.steps h3{font-size:21px;font-weight:620;margin:26px 0 6px}
+.steps h3 i{font-style:normal;color:var(--sand);margin-right:10px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:64px;align-items:center}
+.two p{margin-top:18px}
+
+.vow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:52px}
+.vow div{padding:30px 34px 0 0}
+.vow div+div{padding-left:34px;border-left:1px solid var(--line)}
+.vow h3{font-size:24px;font-weight:640;margin-bottom:8px}
+
+.get{margin:44px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.get a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) auto;gap:24px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.get a:hover,.get a.me{background:linear-gradient(90deg,rgba(141,245,203,.1),transparent);padding-left:20px}
+.get strong{font-size:20px;font-weight:620}
+.get small{color:var(--soft);font-size:15px}
+.get em{font-style:normal;color:var(--mint);font-weight:600}
+.note{margin-top:22px;font-size:15px}
+.self{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;padding-top:64px;border-top:1px solid var(--line)}
+.self p+p{margin-top:14px}
+
+footer{border-top:1px solid var(--line);padding:34px 0 calc(44px + env(safe-area-inset-bottom));font-size:14px}
+footer .in{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center}
+footer p{margin-right:auto}
+footer a{color:var(--soft);padding:8px 0}
+footer a:hover{color:var(--ink)}
+
+@media(max-width:760px){
+ .in{width:calc(100% - 40px)}
+ nav .in{height:64px;gap:22px}
+ nav a.x{display:none}
+ .sky{padding-top:116px}
+ .btn{width:100%}
+ .show{padding:14px 0 90px}
+ .show .desk{width:100%;border-radius:12px}
+ .show .hand{position:static;width:62%;margin:34px auto 0}
+ section.b{padding-bottom:96px}
+ .steps{grid-template-columns:1fr;gap:52px;margin-top:40px}
+ .steps img{width:min(270px,78%);margin:0 auto}
+ .steps li{text-align:center}
+ .two,.self{grid-template-columns:1fr;gap:30px}
+ .shot{border-radius:14px}
+ .vow{grid-template-columns:1fr;border:0;margin-top:26px}
+ .vow div,.vow div+div{padding:24px 0;border:0;border-top:1px solid var(--line)}
+ .get a{grid-template-columns:1fr auto;gap:2px 16px;padding:20px 4px}
+ .get small{grid-column:1;grid-row:2}
+ .get em{grid-row:1/3;grid-column:2}
+ .self{padding-top:48px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave,.boat{animation:none}.btn,.get a{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="导航"><div class="in">
+  <b><img src="img/icon.png" alt="" width="32" height="32">FreeFerry</b>
+  <a class="t x" href="#use">怎么用</a><a class="t" href="#get">下载</a><a class="t" href="https://github.com/freeferry/freeferry">GitHub</a>
+</div></nav>
+
+<main>
+<div class="sky">
+  <div class="in">
+    <h1><span>让更多的人</span><span>连接到世界</span></h1>
+    <p class="say"><span>FreeFerry 是一条自由的渡船。</span><span>开源、免费、</span><span>用爱发电的代理客户端，</span><span>填一个订阅链接，</span><span>按一下就连上。</span></p>
+    <div class="go"><a class="btn on" id="main" href="#get">下载 FreeFerry</a><a class="btn off" href="#use">看看怎么用</a></div>
+    <p class="for" id="for">安卓手机和平板、电视、Mac、Windows</p>
+  </div>
+  <div class="water" aria-hidden="true">
+    <svg class="wave w1" viewBox="0 0 2400 360" preserveAspectRatio="none"><path fill="#124f41" d="M0 60C150 20 300 20 450 55S750 95 900 60 1100 30 1200 60 1500 20 1650 55 1950 95 2100 60 2300 30 2400 60V360H0Z"/></svg>
+    <img class="boat" src="img/boat.svg" alt="">
+    <svg class="wave w2" viewBox="0 0 2400 360" preserveAspectRatio="none"><path fill="#157259" d="M0 50C120 85 280 90 420 58S700 18 860 48 1080 80 1200 50 1480 90 1620 58 1900 18 2060 48 2280 80 2400 50V360H0Z"/></svg>
+    <svg class="wave w3" viewBox="0 0 2400 360" preserveAspectRatio="none"><path fill="#0f5746" d="M0 62C160 30 260 28 400 56S680 92 820 62 1060 34 1200 62 1460 28 1600 56 1880 92 2020 62 2260 34 2400 62V360H0Z"/></svg>
+  </div>
+</div>
+
+<div class="sea">
+  <div class="in show">
+    <img class="shot desk" src="img/desktop.webp" width="1840" height="1159" alt="FreeFerry 电脑版：已连接，显示当前节点和实时网速">
+    <img class="shot hand" src="img/phone.webp" width="640" height="1387" alt="FreeFerry 手机版">
+  </div>
+
+  <section class="b" id="use"><div class="in">
+    <div class="head"><h2>三步用起来</h2><p>不用注册，不用看教程，也不用懂那些协议的名字。</p></div>
+    <ol class="steps">
+      <li><img src="img/step1.webp" width="560" height="1214" loading="lazy" alt="还没有订阅时的首页，中间是添加订阅按钮"><h3><i>1</i>点「添加订阅」</h3><p>打开应用就能看到。</p></li>
+      <li><img src="img/step2.webp" width="560" height="1214" loading="lazy" alt="添加订阅的窗口"><h3><i>2</i>粘贴你的订阅链接</h3><p>也可以扫二维码，或者导入文件。</p></li>
+      <li><img src="img/step3.webp" width="560" height="1214" loading="lazy" alt="已连接的首页"><h3><i>3</i>点一下圆球</h3><p>变成绿色就连上了，会自动挑最快的节点。</p></li>
+    </ol>
+  </div></section>
+
+  <section class="b"><div class="in two">
+    <div><h2><span>电视上，</span><span>也不用打字</span></h2><p>电视显示一个二维码，手机扫开网页，把订阅链接粘贴进去，电视就自动添加好了。安卓电视、电视盒子和 Fire TV 都能用。</p></div>
+    <img class="shot" src="img/tv.webp" width="1600" height="900" loading="lazy" alt="电视上添加订阅：显示二维码，用手机扫">
+  </div></section>
+
+  <section class="b"><div class="in">
+    <h2><span>一条谁都能上的船</span></h2>
+    <div class="vow">
+      <div><h3>开源</h3><p>全部代码都公开，谁都可以查看、修改、自己编译。</p></div>
+      <div><h3>自由</h3><p>不用账号。用哪家的订阅、连哪个节点，都由你决定。</p></div>
+      <div><h3>用爱发电</h3><p>不收费，没有广告，不卖节点，也不收集你的数据。</p></div>
+    </div>
+  </div></section>
+
+  <section class="b" id="get"><div class="in">
+    <h2>下载</h2>
+    <ul class="get">
+      <li><a data-os="android" href="https://github.com/freeferry/freeferry/releases/download/v1.0.0/FreeFerry-1.0.0-android.apk"><strong>安卓手机、平板</strong><small>64 位，安卓 8.0 以上</small><em>下载</em></a></li>
+      <li><a data-os="tv" href="https://github.com/freeferry/freeferry/releases/download/v1.0.0/FreeFerry-1.0.0-tv.apk"><strong>电视、盒子、Fire TV</strong><small>安卓 8.0 以上</small><em>下载</em></a></li>
+      <li><a data-os="mac" href="https://github.com/freeferry/freeferry/releases/download/v1.0.0/FreeFerry-1.0.0-mac-arm64.dmg"><strong>Mac</strong><small>Apple 芯片，macOS 12 以上</small><em>下载</em></a></li>
+      <li><a data-os="windows" href="https://github.com/freeferry/freeferry/releases/download/v1.0.0/FreeFerry-1.0.0-windows-x64.exe"><strong>Windows</strong><small>64 位，Windows 10 1809 以上</small><em>下载</em></a></li>
+    </ul>
+    <p class="note">安装时系统弹了提示，不知道怎么点？看<a class="link" href="https://github.com/freeferry/freeferry#安装说明">安装说明</a>。以后有新版，应用里会提醒你。</p>
+  </div></section>
+
+  <section class="b"><div class="in self">
+    <h2><span>没有订阅？</span><span>自己搭一个</span></h2>
+    <div><p>租一台服务器，就能搭出只给自己用的节点。推荐 <span class="n">mack-a</span> 的 <a class="link" href="https://github.com/mack-a/v2ray-agent">v2ray-agent 八合一脚本</a>，开源免费，一条命令安装，照着<a class="link" href="https://www.v2ray-agent.com/archives/1680104902581">作者写的教程</a>做就行。</p><p>脚本由 mack-a 独立维护，跟 FreeFerry 没有从属关系。</p></div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="in"><p>FreeFerry 只是客户端，不提供节点和订阅。请遵守当地法律。</p><a href="https://github.com/freeferry/freeferry">源代码</a><a href="https://github.com/freeferry/freeferry#隐私">隐私</a><a href="https://github.com/freeferry/freeferry/issues">反馈问题</a></div></footer>
+
+<script>
+(() => {
+  const ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1
+  const os = /AFT|Android TV|GoogleTV|BRAVIA|SmartTV/i.test(ua) ? 'tv' : /Android/i.test(ua) ? 'android' : /iPhone|iPad/.test(ua) || /Macintosh/.test(ua) && touch ? 'ios' : /Macintosh/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'windows' : ''
+  if (os === 'ios') { document.getElementById('for').innerHTML = '<span>现在还没有 iPhone 和 iPad 版，</span><span>可以先装在其他设备上</span>'; return }
+  const row = document.querySelector(`[data-os="${os}"]`)
+  if (!row) return
+  row.className = 'me'
+  const main = document.getElementById('main')
+  main.href = row.href
+  main.textContent = { tv: '下载电视版', android: '下载安卓版', mac: '下载 Mac 版', windows: '下载 Windows 版' }[os]
+})()
+</script>
+</body>
+</html>
